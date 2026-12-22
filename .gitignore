@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/README.md
+!/server.cjs
+!/index.html
+!/app.js
+!/style.css
