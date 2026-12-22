@@ -101,7 +101,22 @@ function launch(){
  prefs.recent=[current.id,...prefs.recent.filter(id=>id!==current.id)].slice(0,100);persist()
  mode='loading';timer=setTimeout(()=>{mode='preview';render()},750)
 }
+const rear=['L2','R2']
+const held=new Set()
+function showRear(){
+ for(const k of rear){
+  const pressed=held.has(k)||previous.includes(k)
+  $('[data-key="'+k+'"]').classList.toggle('held',pressed)
+ }
+}
 function act(k){
+ if(rear.includes(k)){
+  // The stock launcher has no known menu actions for the rear triggers.
+  const button=$('[data-key="'+k+'"]')
+  button.classList.add('down')
+  setTimeout(()=>button.classList.remove('down'),130)
+  return
+ }
  const dx=Number(k==='Right')-Number(k==='Left'),dy=Number(k==='D')-Number(k==='U'),delta=dx||dy
  const lr=Number(k==='R')-Number(k==='L')
  if(sound&&prefs.volume){
@@ -153,21 +168,26 @@ function act(k){
 for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>act(b.dataset.key)
 $('#audio').onclick=()=>{$('#audio').textContent=(sound=!sound)?'Sound on':'Sound off'}
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('article').requestFullscreen()
-const map={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'Left',ArrowRight:'Right',Enter:'A',Escape:'B',Backspace:'B',x:'X',y:'Y',a:'A',b:'B',q:'L',e:'R',' ':'Start',Shift:'Select',Tab:'Tab'}
+const map={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'Left',ArrowRight:'Right',Enter:'A',Escape:'B',Backspace:'B',x:'X',y:'Y',a:'A',b:'B',q:'L',e:'R',z:'L2',c:'R2',' ':'Start',Shift:'Select',Tab:'Tab'}
 window.onkeydown=e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return
  if(mode==='search'&&(/^[a-z0-9 ]$/i.test(e.key)||e.key==='Backspace')){
   e.preventDefault();filter(e.key==='Backspace'?query.slice(0,-1):query+e.key.toUpperCase());render();return
  }
- let k=map[e.key]
+ let k=map[e.key]||map[e.key.toLowerCase()]
+ if(rear.includes(k)){held.add(k);showRear()}
  if(!k||(k==='Tab'&&mode!=='search'))return
  e.preventDefault()
  if(!e.repeat||e.key.startsWith('Arrow'))act(k)
 }
+window.onkeyup=e=>{
+ if(held.delete(map[e.key.toLowerCase()]))showRear()
+}
+window.addEventListener('blur',()=>{held.clear();showRear()})
 let previous=[]
 function poll(){
  const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.mapping==='standard')
- const actions=['A','B','X','Y','L','R',null,null,'Select','Start',null,null,'U','D','Left','Right']
+ const actions=['A','B','X','Y','L','R','L2','R2','Select','Start',null,null,'U','D','Left','Right']
  const now=pad?actions.filter((k,i)=>k&&pad.buttons[i]?.pressed):[]
  if(pad){
   const [x,y]=pad.axes
@@ -175,6 +195,9 @@ function poll(){
   if(Math.abs(y)>.6)now.push(y>0?'D':'U')
  }
  for(const k of new Set(now))if(!previous.includes(k))act(k)
- previous=now;requestAnimationFrame(poll)
+ const changed=rear.some(k=>previous.includes(k)!==now.includes(k))
+ previous=now
+ if(changed)showRear()
+ requestAnimationFrame(poll)
 }
 render();poll()

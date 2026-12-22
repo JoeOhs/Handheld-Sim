@@ -11,9 +11,10 @@ The server decodes the stock UI_Res, resource and ui_en CPDs in memory. It reads
 
 ## Controls
 
-- Arrows browse. Q/E change pages or jump ten titles. Enter selects, Esc returns.
+- Arrows browse. Q/E (L1/R1) change pages or jump ten titles. Enter selects, Esc returns.
 - X toggles favorite. Y opens search. Type a query, then Tab to results and Enter to preview. Backspace deletes. The virtual controls work too. Start switches search focus.
 - Space opens the pause menu from a preview. Choose Resume or Quit.
+- Z/C press L2/R2. The rear buttons light while held, without changing menus. Search keeps letter keys for typing. Standard gamepads use buttons 4/5 for L1/R1 and triggers 6/7 for L2/R2. Gameplay is not emulated.
 - Standard browser gamepads use the left stick or D-pad, face buttons, shoulders and Start. Click the page and press a gamepad button first.
 - Use the fullscreen button for display only. Escape exits browser fullscreen.
 

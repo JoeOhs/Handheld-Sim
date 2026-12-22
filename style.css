@@ -11,13 +11,13 @@ article{background:#090a0d;border-radius:1.4cqw;padding:1.6%;box-shadow:0 2px 2p
 svg{display:block;width:100%;aspect-ratio:854/480;user-select:none}
 .side{display:flex;align-items:center;flex-direction:column;font:bold 1.5cqw Arial;color:#eee}
 .side button{font:inherit;padding:0;background:linear-gradient(#41464e,#16181c);border:1px solid #080909;box-shadow:0 .28cqw .12cqw #08090c,0 .4cqw .7cqw #000a,inset 0 .14cqw .18cqw #ffffff40}
-.side>button{width:7cqw;height:2.6cqw;border-radius:2cqw}
+.shoulders{display:grid;gap:.7cqw;margin-top:-3.3cqw}.shoulders button:first-child{width:6cqw;justify-self:center;color:#9cdecf}.side>button,.shoulders button{width:7cqw;height:2.6cqw;border-radius:2cqw}
 .pad{margin:6cqw 0;display:grid;grid-template:repeat(3,4cqw)/repeat(3,4cqw);place-items:center}
 .pad button{width:3.92cqw;height:3.92cqw;border-radius:20%}
 .pad button:first-child{grid-area:1/2}.pad button:nth-child(2){grid-area:2/1}.pad button:nth-child(3){grid-area:2/3}.pad button:last-child{grid-area:3/2}
 .face button{border-radius:50%;font-size:1.85cqw}
 .side .pill{height:1.25cqw;width:4cqw;margin-top:.55cqw}
-.side button:active,.side button.down{transform:translateY(.25cqw);color:#82ebcc;box-shadow:inset 0 3px 7px #000}
+.side button:active,.side button.down,.side button.held{transform:translateY(.25cqw);color:#82ebcc;box-shadow:inset 0 3px 7px #000}
 small{font-size:.86cqw;letter-spacing:.13em;color:#b7bbc2}
 footer{justify-content:center;flex-wrap:wrap;gap:1.7cqw;margin-top:4%;color:#b8c3ce;font-size:13px}
 label{gap:6px}kbd{background:#242b34;border:1px solid #414955;border-radius:5px;padding:3px 7px;color:white}p{text-align:center;color:#86d8c4;min-height:20px}
