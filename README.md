@@ -19,3 +19,11 @@ The server decodes the stock UI_Res, resource and ui_en CPDs in memory. It reads
 - Use the fullscreen button for display only. Escape exits browser fullscreen.
 
 This is a visual simulation. Page order, timing, button behavior and battery level are approximations. Media playback, Downloads, language switching, remapping, save states and game execution are outside this build. Factory reset affects browser preferences only. Scaling mode stores a preference for the simulated game screen.
+
+## Scarlett startup preview
+
+Launch with node server.cjs. For a second instance in PowerShell, set $env:PORT=3039 before starting. Open http://127.0.0.1:3039/ for that instance. Append ?stock to use the original menu.
+
+The preview displays ../Scarlett-Intro/182.png for 1.6 seconds, plays Scarletts-Arcade.mp4 from the same directory, then opens a browser recreation of the red vertical TreeFrogUI menu. Press Start or click Skip intro to go straight to the menu. Replay startup resets the current page. Use Start on the home screen for settings.
+
+The launcher reads ../TreeFrogUI-SF3000HD-NoHDMI/SD-Root/frogui artwork and font files and lists ../Curated-8GB/Library/roms filenames and PNG artwork. The local server does not serve game binaries. Search and game preview screens retain stock simulator behavior. No firmware executes here.

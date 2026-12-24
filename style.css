@@ -23,3 +23,10 @@ footer{justify-content:center;flex-wrap:wrap;gap:1.7cqw;margin-top:4%;color:#b8c
 label{gap:6px}kbd{background:#242b34;border:1px solid #414955;border-radius:5px;padding:3px 7px;color:white}p{text-align:center;color:#86d8c4;min-height:20px}
 article:fullscreen{display:grid;place-items:center;padding:0;background:black}article:fullscreen svg{width:min(100vw,177.91vh)}
 @media(max-width:760px){header span{display:none}strong{margin-right:auto;font-size:13px}header button{padding:6px;font-size:11px}main{width:100vw}footer{margin:6% 3%}label{font-size:11px}}
+
+article{display:grid;align-items:center}article>*{grid-area:1/1}#intro{width:100%;aspect-ratio:854/480;background:black;cursor:pointer;z-index:1}article:fullscreen #intro{width:min(100vw,177.91vh)}@media(max-width:570px){header{flex-wrap:wrap}header strong{width:100%}}
+
+@font-face{font-family:Pocket;src:url('/pocket.ttf')}
+#boot{width:100%;aspect-ratio:854/480;z-index:2;cursor:pointer;background:#05040e}
+article:fullscreen #boot{width:min(100vw,177.91vh)}
+.frog text{font-family:Pocket,Arial,sans-serif;font-weight:400}
