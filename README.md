@@ -30,6 +30,8 @@ The launcher reads ../TreeFrogUI-SF3000HD-NoHDMI/SD-Root/frogui artwork and font
 
 ## Interactive cabinet
 
+The right panel shows the selected game's local artwork after 180 ms without scrolling. Missing artwork falls back to a system icon and “NO PREVIEW”. The search keyboard temporarily takes the artwork space. Switch to results to see previews again.
+
 The CRT shows seven games at a time. Up/down moves one title and wraps at either end. Hold a direction on the gamepad to repeat, or scroll with the mouse wheel. Left/right jumps one page. L1/R1 (Q/E) moves between initial letters in sorted console lists. L2/R2 (Z/C) skips 50 titles and stops at either end. Favorites, recents and saved slots retain their own order, so letter jumps there follow consecutive groups. Click a row to select it and click the selected row to open it.
 
 Use Y to search. Type directly or choose letters with the D-pad and A. Start or Tab switches between the keyboard and results. Escape or B closes search.

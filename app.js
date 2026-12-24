@@ -180,6 +180,35 @@ function jumpLetter(direction){
  const group=starts.findLastIndex(i=>i<=pos)
  pos=starts[wrap(group+direction,starts.length)]
 }
+let artworkTimer
+function artworkPanel(game){
+ const id=surfaces.indexOf(game.sys)
+ rect(494,134,211,163,'#54faff')
+ rect(496,136,207,159,'#090522')
+ markup+='<g id="art-fallback" visibility="hidden">'
+ if(id>=0)sprite(id,541,154,117,86)
+ text('NO PREVIEW',600,268,24,'#ffdf56','middle')
+ markup+='</g><g id="artwork"></g>'
+ markup+='<path d="M493 153V133H513 M686 133H706V153 M493 276V296H513 M686 296H706V276" stroke="#ff47b6" stroke-width="4" fill="none"/>'
+}
+function scheduleArtwork(){
+ clearTimeout(artworkTimer)
+ const panel=screen.querySelector('#artwork')
+ if(!panel)return
+ const game=list[pos]
+ const fallback=screen.querySelector('#art-fallback')
+ artworkTimer=setTimeout(()=>{
+  const cover=document.createElementNS('http://www.w3.org/2000/svg','image')
+  for(const [name,value] of Object.entries({x:498,y:138,width:203,height:155,preserveAspectRatio:'xMidYMid meet','aria-label':game.title}))
+   cover.setAttribute(name,value)
+  cover.onerror=()=>{
+   cover.remove()
+   fallback.setAttribute('visibility','visible')
+  }
+  panel.append(cover)
+  cover.setAttribute('href','/cover/'+game.id)
+ },180)
+}
 function cabinetLibrary(){
  const settingsOpen=mode==='options',search=mode==='search',typing=search&&!focus
  const label=settingsOpen?'Settings':search?'Find: '+(query||'_'):shelf==='slots'?'Saved states':groups.find(g=>g.sys===shelf)?.label||shelf
@@ -198,30 +227,35 @@ function cabinetLibrary(){
   center('LEFT / RIGHT  ADJUST     B  BACK',336,22,'#54faff')
  }else{
   text((list.length?pos+1:0)+' / '+list.length,699,110,26,'#ffdf56','end')
-  if(search){
+  if(typing){
    keys.forEach((line,r)=>[...line].forEach((key,c)=>{
     const x=158+c*32,y=145+r*26
     if(typing&&r===row&&c===col)rect(x-13,y-19,27,24,'#bd1968')
     text(key===' '?'_':key,x,y,25,typing?'white':'#998bb2','middle')
    }))
   }
-  const left=search?350:149,first=Math.max(0,Math.min(pos-3,list.length-pageSize))
+  const left=typing?350:149,right=typing?690:468
+  const first=Math.max(0,Math.min(pos-3,list.length-pageSize))
+  if(!typing&&list.length)artworkPanel(list[pos])
   if(!list.length)text(search?'No matches':'No games yet',left+22,223,29,'#ffdf56')
   list.slice(first,first+pageSize).forEach((game,i)=>{
    const n=first+i,y=145+i*26,active=n===pos
    if(active){
-    rect(left,y-20,690-left,25,typing?'#382251':'#aa1264')
+    rect(left,y-20,right-left,25,typing?'#382251':'#aa1264')
     rect(left,y-20,5,25,'#ffdf56')
    }
-   const title=game.title,limit=search?21:36
+   const title=game.title
    markup+='<g><title>'+escape(title)+'</title>'
-   text(title.length>limit?title.slice(0,limit-3)+'...':title,left+14,y,25,active?'#fff6a6':'#fff')
-   if(prefs.fav.includes(game.id))text('♥',681,y,18,'#ffdc55','end')
-   markup+='<rect data-game="'+n+'" x="'+left+'" y="'+(y-20)+'" width="'+(690-left)+'" height="25" fill="transparent" cursor="pointer"/></g>'
+   const favorite=prefs.fav.includes(game.id)
+   markup+='<g data-fit="'+(right-left-(favorite?38:20))+'">'
+   text(title,left+10,y,24,active?'#fff6a6':'#fff')
+   markup+='</g>'
+   if(favorite)text('♥',right-8,y,18,'#ffdc55','end')
+   markup+='<rect data-game="'+n+'" x="'+left+'" y="'+(y-20)+'" width="'+(right-left)+'" height="25" fill="transparent" cursor="pointer"/></g>'
   })
   if(list.length>pageSize){
-   rect(699,125,5,181,'#49345e')
-   rect(699,125+155*pos/(list.length-1),5,26,'#54faff')
+   rect(right+9,125,5,181,'#49345e')
+   rect(right+9,125+155*pos/(list.length-1),5,26,'#54faff')
   }
   center(search?'START  SWITCH     Y  ERASE     B  EXIT':'LEFT/RIGHT  PAGE    L/R  LETTER    L2/R2  50',336,21,'#54faff')
  }
@@ -326,6 +360,21 @@ function render(){
   text(mode==='reset'?'A Confirm     B Cancel':'B Return',427,284,20,'#8ee6ff','middle')
  }
  screen.innerHTML=markup
+ if(cabinet){
+  scheduleArtwork()
+  for(const group of screen.querySelectorAll('[data-fit]')){
+   const line=group.firstElementChild, width=Number(group.dataset.fit)
+   if(line.getComputedTextLength()<=width)continue
+   const title=line.textContent
+   let lo=0,hi=title.length
+   while(hi-lo>1){
+    const mid=(lo+hi)>>1
+    if(line.getSubStringLength(0,mid)<=width-24)lo=mid
+    else hi=mid
+   }
+   line.textContent=title.slice(0,lo)+'...'
+  }
+ }
  screen.style.filter='brightness('+(0.4+prefs.light*.008)+')'
  $('#status').textContent=mode==='search'?'Type to filter · Tab switches keyboard and results · Enter confirms':mode==='pause'?'Pause menu preview · Save and load unavailable':mode==='home'&&!page?(frog?groups[indices[0]].label:system())+'  ·  '+(indices[0]+1)+' / '+systems.length:''
  if(cabinet){
