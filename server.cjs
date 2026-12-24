@@ -57,7 +57,7 @@ const groups=[],titles=[]
 function optional(name,file,type){
  if(fs.existsSync(file))asset(name,fs.readFileSync(file),type)
 }
-optional('boot.png',path.resolve(__dirname,'../Scarlett-Intro/182.png'))
+optional('boot.png',path.resolve(__dirname,'../Scarlett-Intro/avacado-labs/preview.png'))
 optional('pocket.ttf',path.join(frogRoot,'fonts/GamePocket-Regular-ZeroKern.ttf'),'font/ttf')
 for(const [sys,label] of Object.entries({...folders,FAVORITE:'Favorites',HISTORY:'Recents',options:'Settings'})){
  const key=({MD:'sega',SMS:'sega',gbc:'gb',FAVORITE:'favourites',HISTORY:'recents',options:'settings'})[sys]||sys
@@ -83,7 +83,7 @@ const port=Number(process.env.PORT||3038)
 http.createServer((req,res)=>{
  const url=req.url.split('?')[0]
  if(url==='/intro.mp4'){
-  const file=path.resolve(__dirname,'../Scarlett-Intro/Scarletts-Arcade.mp4')
+  const file=path.resolve(__dirname,'../Scarlett-Intro/SD-Intro2/intro.mp4')
   if(!fs.existsSync(file)){res.writeHead(404);return res.end()}
   const size=fs.statSync(file).size
   const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')

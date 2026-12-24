@@ -407,6 +407,7 @@ function showRear(){
  }
 }
 function act(k){
+ if(waitingForAudio&&k==='A'){boot.hidden=true;playIntro();return}
  if(!intro.hidden||!boot.hidden){finishIntro();return}
  const browsing=cabinet&&(mode==='list'||mode==='search'&&focus)
  if(rear.includes(k)&&!browsing){
@@ -498,11 +499,17 @@ function act(k){
  render()
 }
 for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>act(b.dataset.key)
-$('#audio').onclick=()=>{$('#audio').textContent=(sound=!sound)?'Sound on':'Sound off'}
+$('#audio').onclick=()=>{
+ if(waitingForAudio){boot.hidden=true;playIntro();return}
+ sound=!sound
+ intro.muted=!sound
+ $('#audio').textContent=sound?'Sound on':'Sound off'
+}
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('article').requestFullscreen()
 const map={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'Left',ArrowRight:'Right',Enter:'A',Escape:'B',Backspace:'B',x:'X',y:'Y',a:'A',b:'B',q:'L',e:'R',z:'L2',c:'R2',' ':'Start',Shift:'Select',Tab:'Tab'}
 window.onkeydown=e=>{
  if(e.target===skin||e.altKey||e.ctrlKey||e.metaKey)return
+ if(waitingForAudio&&map[e.key]==='A'){e.preventDefault();act('A');return}
  if(!intro.hidden||!boot.hidden){if(map[e.key]){e.preventDefault();finishIntro()}return}
  if(mode==='search'&&(/^[a-z0-9 ]$/i.test(e.key)||e.key==='Backspace')){
   e.preventDefault();filter(e.key==='Backspace'?query.slice(0,-1):query+e.key.toUpperCase());render();return
@@ -547,7 +554,7 @@ const intro=$('#intro'),replay=$('#replay')
 const boot=$('#boot')
 if(!frog)boot.hidden=true
 else boot.src='/boot.png'
-let watchdog,bootTimer
+let watchdog,bootTimer,waitingForAudio=false
 function startup(){
  level=0;shelf=''
  if(frog){clearTimeout(timer);page=0;indices=[0,0,0];mode='home';query='';render()}
@@ -555,11 +562,13 @@ function startup(){
  boot.hidden=false
  replay.hidden=false
  replay.textContent='Skip intro'
- $('#status').textContent='Scarlett’s Arcade  ·  Power on'
+ $('#status').textContent='avacado labs  ·  Power on'
  bootTimer=setTimeout(()=>{boot.hidden=true;playIntro()},1600)
 }
-boot.onclick=()=>finishIntro()
+boot.onclick=()=>{if(waitingForAudio){boot.hidden=true;playIntro()}else finishIntro()}
 function finishIntro(){
+ waitingForAudio=false
+ $('#audio').textContent=sound?'Sound on':'Sound off'
  clearTimeout(bootTimer);boot.hidden=true
  clearTimeout(watchdog)
  intro.pause()
@@ -568,17 +577,31 @@ function finishIntro(){
  render()
 }
 function playIntro(){
+ waitingForAudio=false
+ clearTimeout(watchdog)
+ intro.muted=!sound
+ intro.volume=Math.min(1,Math.max(0,prefs.volume/100))
+ $('#audio').textContent=sound?'Sound on':'Sound off'
  intro.hidden=false
  intro.currentTime=0
  replay.hidden=false
  replay.textContent='Skip intro'
  $('#status').textContent='Scarlett’s Arcade  ·  Press Start to skip'
  watchdog=setTimeout(finishIntro,16000)
- intro.play().catch(err=>{if(err.name!=='AbortError')finishIntro()})
+ intro.play().catch(err=>{
+  if(intro.hidden||err.name==='AbortError')return
+  if(err.name!=='NotAllowedError'||intro.muted){finishIntro();return}
+  // Keep the full soundtrack available from frame one after a user gesture.
+  clearTimeout(watchdog)
+  waitingForAudio=true
+  $('#audio').textContent='Play with sound'
+  $('#status').textContent='Click the screen or press Enter to play with sound  ·  Start skips'
+  if(frog)boot.hidden=false
+ })
 }
 intro.onended=finishIntro
 intro.onerror=()=>{finishIntro();replay.hidden=true}
-intro.onclick=finishIntro
+intro.onclick=()=>waitingForAudio?playIntro():finishIntro()
 replay.onclick=()=>intro.hidden&&boot.hidden?startup():finishIntro()
 intro.src='/intro.mp4'
 render();startup();poll()
