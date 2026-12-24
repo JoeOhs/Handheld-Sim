@@ -75,7 +75,10 @@ for(const [sys,label] of Object.entries({...folders,FAVORITE:'Favorites',HISTORY
   titles.push({id,sys,title})
  }
 }
-asset('frog',JSON.stringify({groups,titles}),'application/json')
+for(const file of ['cabinet.png','systems.png'])optional(file,path.resolve(__dirname,'../Scarlett-Intro',file))
+optional('pixel.ttf',path.join(frogRoot,'fonts/monogram.ttf'),'font/ttf')
+const cabinetReady=assets.has('/cabinet.png')&&assets.has('/systems.png')
+asset('frog',JSON.stringify({groups,titles,cabinetReady}),'application/json')
 const port=Number(process.env.PORT||3038)
 http.createServer((req,res)=>{
  const url=req.url.split('?')[0]

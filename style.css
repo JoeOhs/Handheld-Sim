@@ -30,3 +30,23 @@ article{display:grid;align-items:center}article>*{grid-area:1/1}#intro{width:100
 #boot{width:100%;aspect-ratio:854/480;z-index:2;cursor:pointer;background:#05040e}
 article:fullscreen #boot{width:min(100vw,177.91vh)}
 .frog text{font-family:Pocket,Arial,sans-serif;font-weight:400}
+
+@font-face{font-family:Pixel;src:url('/pixel.ttf')}
+#skin{color:#a7f2df;background:#161e29;padding:7px;border:1px solid #415462;border-radius:6px;font:14px monospace}
+.pixel text{font-family:Pixel,Pocket,monospace;font-weight:400;paint-order:stroke;stroke:#140827;stroke-width:4px;letter-spacing:1px}
+.pixel image{image-rendering:pixelated}
+.library text{stroke-width:2px;letter-spacing:0}
+#status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.channel{animation:tune .21s ease-out}
+@keyframes tune{0%{opacity:.25;transform:translateX(-6px)}35%{opacity:.95;transform:translateX(3px)}60%{opacity:.7}100%{opacity:1;transform:none}}
+[data-nav]{cursor:pointer}
+#deck{position:relative;width:100%;aspect-ratio:854/480;pointer-events:none;container-type:inline-size}
+#deck button{position:absolute;width:6%;height:6.4%;padding:0;pointer-events:auto;border:0;border-radius:50%;background:transparent}
+#deck button:hover{box-shadow:0 0 12px #fffa}
+#lever{position:absolute;left:18.02%;bottom:8.3%;width:1.55%;height:14%;transform-origin:50% 100%;pointer-events:auto;touch-action:none;cursor:grab;border-radius:15%;background:linear-gradient(90deg,#170f10,#ffecd9 13%,#b28a70 19%,#412946 33%,#120b22 50%,#8ccfed 78%,white 86%,#422035);box-shadow:.5cqw .4cqw .65cqw #070015cc}
+#lever div{position:absolute;bottom:55%;left:-199%;width:498%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse 15% 6% at 36% 16%,#fff 25%,#ffccffaa 70%,transparent),radial-gradient(ellipse 6% 13% at 86% 40%,#fff8,transparent),radial-gradient(circle at 42% 32%,#ff243b,#da0019 35%,#8c0015 56%,#39000b 72%,#f24b80);box-shadow:inset .2cqw .15cqw .18cqw #ffaddc,inset -.21cqw -.1cqw .15cqw #5b0939,.4cqw .65cqw .6cqw #08031399}
+article:fullscreen #deck{width:min(100vw,177.91vh)}
+@media(max-width:760px){header span{display:block;border:none;padding:0}header{flex-wrap:wrap}#skin{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.channel{animation:none}}
+
+@media(min-width:900px) and (max-height:820px){main{width:min(96vw,156vh)}header{margin-bottom:1.8%}footer{margin-top:2.6%}}

@@ -27,3 +27,13 @@ Launch with node server.cjs. For a second instance in PowerShell, set $env:PORT=
 The preview displays ../Scarlett-Intro/182.png for 1.6 seconds, plays Scarletts-Arcade.mp4 from the same directory, then opens a browser recreation of the red vertical TreeFrogUI menu. Press Start or click Skip intro to go straight to the menu. Replay startup resets the current page. Use Start on the home screen for settings.
 
 The launcher reads ../TreeFrogUI-SF3000HD-NoHDMI/SD-Root/frogui artwork and font files and lists ../Curated-8GB/Library/roms filenames and PNG artwork. The local server does not serve game binaries. Search and game preview screens retain stock simulator behavior. No firmware executes here.
+
+## Interactive cabinet
+
+The CRT shows seven games at a time. Up/down moves one title and wraps at either end. Hold a direction on the gamepad to repeat, or scroll with the mouse wheel. Left/right jumps one page. L1/R1 (Q/E) moves between initial letters in sorted console lists. L2/R2 (Z/C) skips 50 titles and stops at either end. Favorites, recents and saved slots retain their own order, so letter jumps there follow consecutive groups. Click a row to select it and click the selected row to open it.
+
+Use Y to search. Type directly or choose letters with the D-pad and A. Start or Tab switches between the keyboard and results. Escape or B closes search.
+
+Place cabinet.png and systems.png alongside 182.png in ../Scarlett-Intro. Restart the server. With the curated library present, the cabinet is the default. The interface selector or ?frog and ?stock keep the earlier previews available. For a separate session set $env:PORT=3040 before running node server.cjs.
+
+Left/right or dragging the stick browses systems. Up selects Settings. Down selects Favorites, then Saved States. A opens, B backs out. Start opens the quick menu. X jumps to Favorites on the cabinet or toggles a game in a list. Y searches the selected system. From a game preview, Start then Save preview slot stores the title in browser storage. X removes a slot in the Saved States list. No emulator state or game data is saved.
